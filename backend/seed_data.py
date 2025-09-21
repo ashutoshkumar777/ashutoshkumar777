@@ -17,11 +17,11 @@ async def seed_portfolio_data():
     # Create main portfolio
     portfolio_data = Portfolio(
         personal=PersonalInfo(
-            name="Alexandra Chen",
+            name="Ashutosh Kumar",
             title="AI Strategy Consultant",
             tagline="Transforming ambitious startups with intelligent AI strategies",
             mission="I help founders navigate the AI landscape with precision and purpose. No shortcuts. No generic solutions. Only strategic implementations that drive real growth.",
-            email="alex@aistrategy.co",
+            email="ashutosh@aistrategy.co",
             location="San Francisco, CA"
         )
     )
