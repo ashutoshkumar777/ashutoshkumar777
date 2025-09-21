@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the AI consultant portfolio backend API endpoints including Portfolio, Services, Case Studies, Testimonials, Contact APIs and Health Check"
+user_problem_statement: "Test the complete AI consultant portfolio frontend with full backend integration including page loading, navigation, services, case studies, testimonials, contact form, responsive design, and animations"
 
 backend:
   - task: "Portfolio API Testing"
