@@ -12,7 +12,15 @@ import {
   Users,
   Award,
   Target,
-  Loader2
+  Loader2,
+  ExternalLink,
+  CheckCircle,
+  Brain,
+  Cpu,
+  Database,
+  Linkedin,
+  Twitter,
+  Calendar
 } from 'lucide-react';
 import axios from 'axios';
 
@@ -35,13 +43,77 @@ const Portfolio = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
+  // Enhanced portfolio data
+  const expertise = [
+    "Machine Learning & Deep Learning",
+    "Natural Language Processing", 
+    "Computer Vision & OCR",
+    "Predictive Analytics",
+    "AI Strategy & Implementation",
+    "Data Engineering & MLOps"
+  ];
+
+  const techStack = [
+    { name: "Python", category: "Language" },
+    { name: "TensorFlow", category: "ML Framework" },
+    { name: "PyTorch", category: "ML Framework" },
+    { name: "AWS", category: "Cloud" },
+    { name: "Docker", category: "DevOps" },
+    { name: "MongoDB", category: "Database" }
+  ];
+
+  const methodology = [
+    { step: "1", title: "Discovery & Assessment", desc: "Analyze current state and AI opportunities" },
+    { step: "2", title: "Strategy Development", desc: "Design tailored AI roadmap and implementation plan" },
+    { step: "3", title: "Proof of Concept", desc: "Build and validate MVP solutions" },
+    { step: "4", title: "Scale & Deploy", desc: "Full implementation with monitoring and optimization" }
+  ];
+
+  const pricingPlans = [
+    {
+      name: "Strategy Session",
+      price: "$2,500",
+      duration: "1-2 weeks",
+      features: [
+        "AI readiness assessment",
+        "Strategic roadmap development", 
+        "Technology recommendations",
+        "ROI projections",
+        "2 follow-up sessions"
+      ]
+    },
+    {
+      name: "Implementation Project",
+      price: "$15,000+",
+      duration: "2-6 months", 
+      features: [
+        "End-to-end AI solution development",
+        "Custom model training",
+        "Production deployment",
+        "Team training & documentation",
+        "3 months post-launch support"
+      ]
+    },
+    {
+      name: "Retainer Partnership",
+      price: "$8,000/month",
+      duration: "Ongoing",
+      features: [
+        "Monthly AI strategy reviews",
+        "Continuous optimization",
+        "Priority support & guidance",
+        "Team training & workshops",
+        "Technology stack evolution"
+      ]
+    }
+  ];
+
   // Fetch all portfolio data
   useEffect(() => {
     const fetchPortfolioData = async () => {
       try {
         setIsLoading(true);
         
-        // Fetch all data in parallel
         const [portfolioRes, servicesRes, caseStudiesRes, testimonialsRes] = await Promise.all([
           axios.get(`${API}/portfolio`),
           axios.get(`${API}/services`),
@@ -79,10 +151,9 @@ const Portfolio = () => {
       
       toast({
         title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
+        description: "Thank you for reaching out. I'll get back to you within 24 hours.",
       });
       
-      // Reset form
       setContactForm({
         name: '',
         email: '',
@@ -129,15 +200,17 @@ const Portfolio = () => {
               {portfolio.personal.name}
             </div>
             <div className="hidden md:flex items-center space-x-8 text-sm">
+              <a href="#about" className="hover:text-gray-600 transition-colors">About</a>
               <a href="#services" className="hover:text-gray-600 transition-colors">Services</a>
               <a href="#work" className="hover:text-gray-600 transition-colors">Work</a>
+              <a href="#pricing" className="hover:text-gray-600 transition-colors">Pricing</a>
               <a href="#testimonials" className="hover:text-gray-600 transition-colors">Testimonials</a>
               <Button 
                 variant="outline" 
                 className="border-black text-black hover:bg-black hover:text-white"
                 onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
               >
-                Contact
+                Get Started
               </Button>
             </div>
           </div>
@@ -165,9 +238,21 @@ const Portfolio = () => {
                 {portfolio.personal.tagline.split(' ').slice(4).join(' ')}
               </span>
             </h1>
-            <p className="text-xl md:text-2xl font-light text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed">
+            <p className="text-xl md:text-2xl font-light text-gray-600 max-w-3xl mx-auto mb-8 leading-relaxed">
               {portfolio.personal.mission}
             </p>
+            
+            {/* Social Links */}
+            <div className="flex justify-center space-x-6 mb-12">
+              <a href="https://linkedin.com/in/ashutoshkumar" target="_blank" rel="noopener noreferrer" 
+                 className="text-gray-600 hover:text-black transition-colors">
+                <Linkedin className="h-6 w-6" />
+              </a>
+              <a href="https://twitter.com/ashutoshkumar" target="_blank" rel="noopener noreferrer"
+                 className="text-gray-600 hover:text-black transition-colors">
+                <Twitter className="h-6 w-6" />
+              </a>
+            </div>
             
             {/* Abstract rotating graphic */}
             <div className="relative w-32 h-32 mx-auto mb-12">
@@ -176,12 +261,22 @@ const Portfolio = () => {
               <div className="absolute inset-8 bg-black rounded-full"></div>
             </div>
 
-            <Button 
-              className="bg-black text-white hover:bg-gray-900 px-8 py-6 text-lg"
-              onClick={() => document.getElementById('services').scrollIntoView({ behavior: 'smooth' })}
-            >
-              Explore My Work <ChevronRight className="ml-2 h-5 w-5" />
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                className="bg-black text-white hover:bg-gray-900 px-8 py-6 text-lg"
+                onClick={() => document.getElementById('services').scrollIntoView({ behavior: 'smooth' })}
+              >
+                Explore My Work <ChevronRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button 
+                variant="outline"
+                className="border-black text-black hover:bg-gray-50 px-8 py-6 text-lg"
+                onClick={() => window.open('https://calendly.com/ashutoshkumar', '_blank')}
+              >
+                <Calendar className="mr-2 h-5 w-5" />
+                Book Consultation
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -194,6 +289,82 @@ const Portfolio = () => {
               <div key={index} className="text-center">
                 <div className="text-4xl md:text-5xl font-light mb-2">{stat.number}</div>
                 <div className="text-sm text-gray-600 uppercase tracking-wider">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-light mb-16 text-center">About</h2>
+          
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h3 className="text-3xl font-light mb-6">AI Strategy Consultant & Technical Leader</h3>
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                With over 8 years in AI and machine learning, I've helped 50+ startups navigate the complex AI landscape. 
+                My expertise spans from strategic planning to hands-on implementation, ensuring your AI initiatives deliver measurable business value.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed mb-8">
+                Previously at Google AI Research and Amazon Machine Learning, I bring enterprise-scale experience to ambitious startups 
+                ready to transform their industries through intelligent technology.
+              </p>
+              
+              <div className="mb-8">
+                <h4 className="text-xl font-medium mb-4">Core Expertise</h4>
+                <div className="grid grid-cols-2 gap-3">
+                  {expertise.map((skill, index) => (
+                    <div key={index} className="flex items-center">
+                      <CheckCircle className="h-5 w-5 text-green-600 mr-3" />
+                      <span className="text-gray-700">{skill}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-xl font-medium mb-6">Technology Stack</h4>
+              <div className="grid grid-cols-2 gap-4">
+                {techStack.map((tech, index) => (
+                  <Card key={index} className="p-4 border-gray-200">
+                    <div className="flex items-center">
+                      {tech.category === 'Language' && <Cpu className="h-8 w-8 text-blue-600 mr-3" />}
+                      {tech.category === 'ML Framework' && <Brain className="h-8 w-8 text-purple-600 mr-3" />}
+                      {tech.category === 'Cloud' && <TrendingUp className="h-8 w-8 text-green-600 mr-3" />}
+                      {tech.category === 'DevOps' && <Target className="h-8 w-8 text-orange-600 mr-3" />}
+                      {tech.category === 'Database' && <Database className="h-8 w-8 text-red-600 mr-3" />}
+                      <div>
+                        <div className="font-medium">{tech.name}</div>
+                        <div className="text-sm text-gray-600">{tech.category}</div>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Methodology Section */}
+      <section className="py-24 px-6 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-light mb-4 text-center">My Process</h2>
+          <p className="text-xl text-gray-600 text-center mb-16 max-w-2xl mx-auto">
+            A proven methodology that transforms AI vision into profitable reality
+          </p>
+          
+          <div className="grid md:grid-cols-4 gap-8">
+            {methodology.map((item, index) => (
+              <div key={index} className="text-center">
+                <div className="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center text-2xl font-light mb-6 mx-auto">
+                  {item.step}
+                </div>
+                <h3 className="text-xl font-medium mb-4">{item.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -274,8 +445,50 @@ const Portfolio = () => {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <section id="pricing" className="py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-light mb-4 text-center">Pricing</h2>
+          <p className="text-xl text-gray-600 text-center mb-16 max-w-2xl mx-auto">
+            Transparent pricing for AI consulting services. All packages include full documentation and knowledge transfer.
+          </p>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {pricingPlans.map((plan, index) => (
+              <Card key={index} className={`border-2 ${index === 1 ? 'border-black' : 'border-gray-200'} hover:shadow-lg transition-shadow`}>
+                <CardContent className="p-8">
+                  {index === 1 && (
+                    <Badge className="bg-black text-white mb-4">Most Popular</Badge>
+                  )}
+                  <h3 className="text-2xl font-medium mb-2">{plan.name}</h3>
+                  <div className="text-4xl font-light mb-2">{plan.price}</div>
+                  <div className="text-gray-600 mb-8">{plan.duration}</div>
+                  
+                  <ul className="space-y-4 mb-8">
+                    {plan.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5" />
+                        <span className="text-gray-700">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <Button 
+                    className={`w-full ${index === 1 ? 'bg-black text-white hover:bg-gray-900' : 'border-black text-black hover:bg-gray-50'}`}
+                    variant={index === 1 ? 'default' : 'outline'}
+                    onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
+                  >
+                    Get Started
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-24 px-6">
+      <section id="testimonials" className="py-24 px-6 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-5xl md:text-6xl font-light mb-16 text-center">Testimonials</h2>
           
@@ -376,7 +589,7 @@ const Portfolio = () => {
                   className="w-full px-4 py-3 bg-gray-900 border border-gray-800 rounded-md text-white placeholder-gray-400 focus:border-white focus:outline-none resize-vertical"
                 ></textarea>
               </div>
-              <div className="text-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
                   type="submit"
                   disabled={isSubmitting}
@@ -390,6 +603,15 @@ const Portfolio = () => {
                   ) : (
                     'Send Message'
                   )}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="border-white text-white hover:bg-white hover:text-black px-8 py-6 text-lg"
+                  onClick={() => window.open('https://calendly.com/ashutoshkumar', '_blank')}
+                >
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Schedule Call
                 </Button>
               </div>
             </form>
@@ -413,10 +635,20 @@ const Portfolio = () => {
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-lg font-light mb-4 md:mb-0">
-              {portfolio.personal.name}
+              {portfolio.personal.name} - AI Strategy Consultant
             </div>
-            <div className="text-sm text-gray-400">
-              © 2024 All rights reserved. Crafted with precision.
+            <div className="flex items-center space-x-6">
+              <a href="https://linkedin.com/in/ashutoshkumar" target="_blank" rel="noopener noreferrer" 
+                 className="text-gray-400 hover:text-white transition-colors">
+                <Linkedin className="h-5 w-5" />
+              </a>
+              <a href="https://twitter.com/ashutoshkumar" target="_blank" rel="noopener noreferrer"
+                 className="text-gray-400 hover:text-white transition-colors">
+                <Twitter className="h-5 w-5" />
+              </a>
+              <div className="text-sm text-gray-400">
+                © 2024 All rights reserved.
+              </div>
             </div>
           </div>
         </div>
