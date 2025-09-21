@@ -11,6 +11,7 @@ class PersonalInfo(BaseModel):
     mission: str
     email: str
     location: str
+    profile_image: Optional[str] = None
 
 class Portfolio(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
