@@ -96,19 +96,19 @@ async def seed_portfolio_data():
             name="Sarah Mitchell",
             title="CEO & Co-Founder",
             company="TechFlow Analytics",
-            quote="Alexandra didn't just implement AI – she transformed how we think about data. Her strategic approach saved us months of trial and error."
+            quote="Ashutosh didn't just implement AI – he transformed how we think about data. His strategic approach saved us months of trial and error."
         ),
         Testimonial(
             name="David Park",
             title="Founder",
             company="NextGen Commerce",
-            quote="The AI strategy Alexandra developed became our competitive advantage. Revenue increased 180% within 8 months of implementation."
+            quote="The AI strategy Ashutosh developed became our competitive advantage. Revenue increased 180% within 8 months of implementation."
         ),
         Testimonial(
             name="Maria Rodriguez",
             title="CTO",
             company="HealthTech Innovations", 
-            quote="Working with Alexandra felt like having a seasoned AI executive on our team. Her expertise accelerated our product development significantly."
+            quote="Working with Ashutosh felt like having a seasoned AI executive on our team. His expertise accelerated our product development significantly."
         )
     ]
     
