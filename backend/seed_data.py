@@ -8,10 +8,17 @@ async def seed_portfolio_data():
     # Portfolio collection
     portfolio_collection = get_collection("portfolio")
     
-    # Check if data already exists
+    # Check if data already exists and update if needed
     existing = await portfolio_collection.find_one()
-    if existing:
-        print("Portfolio data already exists, skipping seed...")
+    if existing and existing.get('personal', {}).get('name') != "Ashutosh Kumar":
+        # Clear old data if name is different
+        await portfolio_collection.delete_many({})
+        await get_collection("services").delete_many({})
+        await get_collection("case_studies").delete_many({})
+        await get_collection("testimonials").delete_many({})
+        print("✅ Cleared old portfolio data")
+    elif existing and existing.get('personal', {}).get('name') == "Ashutosh Kumar":
+        print("Portfolio data for Ashutosh Kumar already exists, skipping seed...")
         return
     
     # Create main portfolio
